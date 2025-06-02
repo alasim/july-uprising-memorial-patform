@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { SuggestedActions } from "./suggested-actions";
 
@@ -117,6 +118,13 @@ export function DetailPanel({ person, onClose }: DetailPanelProps) {
             <Button variant="ghost" size="sm" onClick={onClose}>
               <X className="w-4 h-4" />
             </Button>
+            <Link href={`/person/${person.id}`} passHref legacyBehavior>
+              <a target="_blank" rel="noopener noreferrer">
+                <Button variant="secondary" size="sm" className="ml-2">
+                  View Full Details
+                </Button>
+              </a>
+            </Link>
           </div>
 
           {/* Basic Info */}
